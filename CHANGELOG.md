@@ -6,6 +6,12 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `CONTRIBUTING.md` states the test policy the site already follows:
+  every change to `scripts/` or `audit/` comes with a test in `tests/`
+  that fails before it and passes after it.
+
 ## [0.0.37] - 2026-11-28
 
 ### Changed

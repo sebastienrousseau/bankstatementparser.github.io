@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# zizmor configuration. Each ignore names one finding and why it stays.
+rules:
+  unpinned-uses:
+    ignore:
+      # slsa-github-generator must be referenced by tag: its builder
+      # verifies its own ref and fails on a SHA (generator README). The
+      # matching CodeQL alert (#43) is dismissed as won't fix.
+      - release.yml:155

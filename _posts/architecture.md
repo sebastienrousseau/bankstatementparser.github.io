@@ -59,7 +59,7 @@ Bank Statement Parser is architected around a deterministic, four-stage extracti
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">pipeline-trace — bankstatementparser v0.0.2</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --input statement.pdf --trace --format camt053</div>
 <div class="t-line"><span class="t-comment">[0.00ms] [ingest] Zero-copy mmap statement.pdf (142,896 bytes) • Magic: %PDF-1.7</span></div>
 <div class="t-line"><span class="t-comment">[0.18ms] [tokenizer] Spatial scan complete: 4 tables detected, 128 transaction rows clustered</span></div>
@@ -123,7 +123,7 @@ Bank Statement Parser is architected around a deterministic, four-stage extracti
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">mathematical-invariant — balance check</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">Invariant Equation:</span> Opening_Balance + Sum(Credits) - Sum(Debits) == Closing_Balance</div>
 <div class="t-line"><span class="t-comment">&#35; If Delta != 0.00, extraction fails with explicit discrepancy error and line offset</span></div>
 </div>

@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -38,6 +40,17 @@ jobs:
       # @lhci/cli with .lighthouserc.cjs, exactly as it runs locally.
       - name: Lighthouse CI (every page, mobile)
         run: make lighthouse
+
+      # axe-core in a real browser over every page of docs/; fails on any
+      # violation. Installed for this step only, so the locked tooling (and
+      # its npm audit) stays as it is.
+      - name: Accessibility (axe-core, rendered)
+        run: |
+          npm install --no-save --ignore-scripts puppeteer-core@23.11.1 axe-core@4.14.1
+          ( cd docs && python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/httpd.log 2>&1 & )
+          sleep 3
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)" \
+            node scripts/a11y-axe.mjs http://127.0.0.1:8099 docs
 
       - name: Upload Lighthouse reports
         if: always()

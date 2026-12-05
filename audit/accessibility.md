@@ -56,9 +56,9 @@ passes with zero errors.
 ## Privacy / best practices
 
 - No cookies, analytics, web fonts, CDN or third-party requests.
-- Strict `Content-Security-Policy` on every page (`default-src 'self'`), plus
-  a `_headers` file (nosniff, no-referrer, Permissions-Policy, HSTS,
-  `frame-ancestors 'none'`).
+- Strict `Content-Security-Policy` on every page (`default-src 'self'`).
+  ssg's `_headers` is not published: its CSP would block the hosts each
+  page's own CSP allows.
 
 ## What still needs a browser
 

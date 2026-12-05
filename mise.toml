@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# The ssg that builds docs/. release.yml installs the same version;
+# scripts/check-ssg-pin.py keeps the two in step and current.
+[tools]
+"cargo:ssg" = "0.0.77"

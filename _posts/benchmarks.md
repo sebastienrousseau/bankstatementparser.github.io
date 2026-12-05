@@ -107,7 +107,7 @@ Benchmarked on Apple Silicon (M-series) and Linux x86_64 server hardware across 
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — benchmark throughput</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Run benchmark suite over 10,000 statements with 16 parallel workers</span></div>
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --benchmark --batch-dir ./dataset/ --threads 16</div>
 <div class="t-line">&nbsp;</div>

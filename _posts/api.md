@@ -33,7 +33,7 @@ Bank Statement Parser exposes deterministic, zero-allocation interfaces across b
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">rust — crate interface</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">use</span> bankstatementparser::{Parser, Statement, Transaction};</div>
 <div class="t-line"><span class="t-key">use</span> std::path::Path;</div>
 <div class="t-line">&nbsp;</div>
@@ -111,7 +111,7 @@ Bank Statement Parser exposes deterministic, zero-allocation interfaces across b
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">python — sdk quickstart</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">from</span> bankstatementparser <span class="t-key">import</span> (</div>
 <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;BankStatementParser, CamtParser, Bai2Parser, Mt940Parser,</div>
 <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;ParquetStreamWriter, reconcile_payments_and_statements,</div>
@@ -208,7 +208,7 @@ Bank Statement Parser exposes deterministic, zero-allocation interfaces across b
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">python — error handling</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">from</span> bankstatementparser <span class="t-key">import</span> parse_statement</div>
 <div class="t-line"><span class="t-key">from</span> bankstatementparser.exceptions <span class="t-key">import</span> (</div>
 <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;BalanceMismatchError,</div>

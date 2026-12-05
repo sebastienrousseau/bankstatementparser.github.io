@@ -82,7 +82,7 @@ High-throughput statement extraction powers critical automated financial backend
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — treasury batch ingestion pipeline</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Batch-process multi-bank intraday statements with strict balance invariant check</span></div>
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --batch-dir ./treasury/incoming/ --verify-balance --output-dir ./tms/ready/</div>
 <div class="t-line">&nbsp;</div>
@@ -141,7 +141,7 @@ High-throughput statement extraction powers critical automated financial backend
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">python — high-throughput reconciliation stream</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">from</span> bankstatementparser <span class="t-key">import</span> parse_statement</div>
 <div class="t-line">&nbsp;</div>
 <div class="t-line"><span class="t-comment">&#35; Ingest PDF statement directly into reconciliation pipeline</span></div>
@@ -201,7 +201,7 @@ High-throughput statement extraction powers critical automated financial backend
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">rust — applicant dossier analysis</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">use</span> bankstatementparser::{Engine, Config};</div>
 <div class="t-line">&nbsp;</div>
 <div class="t-line"><span class="t-key">let</span> engine = Engine::new(Config::strict_validation());</div>
@@ -259,7 +259,7 @@ High-throughput statement extraction powers critical automated financial backend
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — air-gapped aml extraction</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Air-gapped forensic extraction to normalized JSON stream</span></div>
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --offline --extract-counterparties --format jsonl ./seized_records/ &gt; aml_graph.jsonl</div>
 <div class="t-line">&nbsp;</div>

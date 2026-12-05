@@ -33,7 +33,7 @@ Thank you for your interest in contributing to Bank Statement Parser. We welcome
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — clone &amp; setup</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Fork and clone repository</span></div>
 <div class="t-line"><span class="t-prompt">$</span>git clone https://github.com/YOUR_USERNAME/bankstatementparser.git</div>
 <div class="t-line"><span class="t-prompt">$</span>cd bankstatementparser</div>
@@ -58,7 +58,7 @@ Thank you for your interest in contributing to Bank Statement Parser. We welcome
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — test suite</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Execute full test suite across all dialects</span></div>
 <div class="t-line"><span class="t-prompt">$</span>cargo test</div>
 <div class="t-line">&nbsp;</div>
@@ -127,7 +127,7 @@ Thank you for your interest in contributing to Bank Statement Parser. We welcome
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — commit conventions</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Commit with DCO sign-off (-s) and cryptographic signature (-S)</span></div>
 <div class="t-line"><span class="t-prompt">$</span>git commit -s -S -m <span class="t-val">&quot;feat(dialect): add barclays corporate pdf extractor&quot;</span></div>
 </div>

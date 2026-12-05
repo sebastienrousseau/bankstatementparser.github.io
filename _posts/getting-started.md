@@ -74,7 +74,7 @@ pip install "bankstatementparser[polars]"</code></pre>
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — cli quickstart</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Extract statement PDF to standard JSON</span></div>
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --input statement.pdf --output statement.json</div>
 <div class="t-line">&nbsp;</div>
@@ -95,7 +95,7 @@ pip install "bankstatementparser[polars]"</code></pre>
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — batch processing</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Process all statements in a directory using 8 parallel worker threads</span></div>
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --batch-dir ./statements/ --output-dir ./extracted_json/ --threads 8</div>
 </div>
@@ -116,7 +116,7 @@ pip install "bankstatementparser[polars]"</code></pre>
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">Cargo.toml</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">[dependencies]</span></div>
 <div class="t-line">bankstatementparser = <span class="t-val">&quot;0.0.28&quot;</span></div>
 </div>
@@ -131,7 +131,7 @@ pip install "bankstatementparser[polars]"</code></pre>
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">main.rs</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">use</span> bankstatementparser::{Parser, StatementFormat};</div>
 <div class="t-line"><span class="t-key">use</span> std::path::Path;</div>
 <div class="t-line">&nbsp;</div>
@@ -166,7 +166,7 @@ pip install "bankstatementparser[polars]"</code></pre>
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">python — main.py</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">from</span> bankstatementparser <span class="t-key">import</span> (</div>
 <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;BankStatementParser, CamtParser, Bai2Parser, ParquetStreamWriter,</div>
 <div class="t-line">)</div>

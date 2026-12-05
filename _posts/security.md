@@ -90,7 +90,7 @@ Financial statement data demands strict confidentiality, rigorous boundary isola
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — verify release provenance</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Verify binary release signature using Sigstore Cosign</span></div>
 <div class="t-line"><span class="t-prompt">$</span>cosign verify-blob --certificate certificate.pem --signature bankstatementparser.sig bankstatementparser</div>
 <div class="t-line">&nbsp;</div>

@@ -164,7 +164,7 @@ banner_alt: "Bank Statement Parser — High-Throughput Financial Document Parsin
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — bankstatementparser</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; 1. Install standalone CLI or Python library</span></div>
 <div class="t-line"><span class="t-prompt">$</span>cargo install bankstatementparser</div>
 <div class="t-line"><span class="t-prompt">$</span>pip install bankstatementparser</div>

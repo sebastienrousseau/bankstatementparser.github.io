@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime
 import glob
+import html
 import json
 import os
 import re
@@ -346,12 +347,36 @@ def clean_html_content(content: str, base_url: str) -> str:
     return encode_raw_amp(content)
 
 
+TABLE_REGION = 'role="region" aria-label="Table, scrollable horizontally"'
+HEADING_RE = re.compile(r"<h([2-4])\b[^>]*>(.*?)</h\1>", flags=re.DOTALL)
+
+
+def label_table_regions(content: str) -> str:
+    """Name each scrollable table after the heading above it.
+
+    ssg gives every table wrapper the same label, so a page with two or
+    more has regions screen readers cannot tell apart (axe landmark-unique).
+    """
+    if content.count(TABLE_REGION) < 2:
+        return content
+    used: dict[str, int] = {}
+
+    def label(match: re.Match[str]) -> str:
+        heads = HEADING_RE.findall(content, 0, match.start())
+        name = html.unescape(re.sub(r"<[^>]+>", "", heads[-1][1])).strip() if heads else "Table"
+        used[name] = used.get(name, 0) + 1
+        suffix = f" {used[name]}" if used[name] > 1 else ""
+        return f'role="region" aria-label="{html.escape(name)}{suffix}, table, scrollable horizontally"'
+
+    return re.sub(re.escape(TABLE_REGION), label, content)
+
+
 def process_html_files(output_dir: str, base_url: str) -> None:
     """Apply HTML cleanup across all compiled HTML files in output_dir."""
     for html_file in glob.glob(f"{output_dir}/**/*.html", recursive=True):
         with open(html_file, "r", encoding="utf-8") as handle:
             content = handle.read()
-        cleaned = clean_html_content(content, base_url)
+        cleaned = label_table_regions(clean_html_content(content, base_url))
         with open(html_file, "w", encoding="utf-8") as handle:
             handle.write(cleaned)
 

@@ -24,7 +24,7 @@
     "tags": [],
     "title": "API Reference: Rust Crate & Python SDK Guide",
     "url": "https://bankstatementparser.com/api/",
-    "wordCount": 844
+    "wordCount": 847
   },
   {
     "date": "2026-09-01",
@@ -33,7 +33,7 @@
     "tags": [],
     "title": "Architecture Blueprint: Deterministic Financial Parsing",
     "url": "https://bankstatementparser.com/architecture/",
-    "wordCount": 815
+    "wordCount": 817
   },
   {
     "date": "2026-09-01",
@@ -42,7 +42,7 @@
     "tags": [],
     "title": "Performance Benchmarks: Latency & Throughput",
     "url": "https://bankstatementparser.com/benchmarks/",
-    "wordCount": 339
+    "wordCount": 340
   },
   {
     "date": "2026-09-01",
@@ -69,7 +69,7 @@
     "tags": [],
     "title": "Contributing Guide: Code Standards & Testing",
     "url": "https://bankstatementparser.com/contributing/",
-    "wordCount": 430
+    "wordCount": 433
   },
   {
     "date": "2026-09-01",
@@ -96,7 +96,7 @@
     "tags": [],
     "title": "Getting Started: Install CLI & Native Python/Rust SDK",
     "url": "https://bankstatementparser.com/getting-started/",
-    "wordCount": 720
+    "wordCount": 725
   },
   {
     "date": "2026-10-10",
@@ -105,7 +105,7 @@
     "tags": [],
     "title": "Bank Statement Parser: High-Throughput Financial Engine",
     "url": "https://bankstatementparser.com/index.html",
-    "wordCount": 1053
+    "wordCount": 1054
   },
   {
     "date": "2026-09-01",
@@ -141,7 +141,7 @@
     "tags": [],
     "title": "Security Architecture: Air-Gapped & Memory-Safe Parsing",
     "url": "https://bankstatementparser.com/security/",
-    "wordCount": 379
+    "wordCount": 380
   },
   {
     "date": "2026-09-01",
@@ -168,6 +168,6 @@
     "tags": [],
     "title": "Fintech Use Cases: Treasury & Reconciliation",
     "url": "https://bankstatementparser.com/use-cases/",
-    "wordCount": 1001
+    "wordCount": 1005
   }
 ]

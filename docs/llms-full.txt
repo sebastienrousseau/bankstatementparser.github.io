@@ -181,7 +181,7 @@
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — bankstatementparser</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; 1. Install standalone CLI or Python library</span></div>
 <div class="t-line"><span class="t-prompt">$</span>cargo install bankstatementparser</div>
 <div class="t-line"><span class="t-prompt">$</span>pip install bankstatementparser</div>
@@ -304,7 +304,7 @@ pip install "bankstatementparser[polars]"</code></pre>
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — cli quickstart</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Extract statement PDF to standard JSON</span></div>
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --input statement.pdf --output statement.json</div>
 <div class="t-line">&nbsp;</div>
@@ -325,7 +325,7 @@ pip install "bankstatementparser[polars]"</code></pre>
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — batch processing</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Process all statements in a directory using 8 parallel worker threads</span></div>
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --batch-dir ./statements/ --output-dir ./extracted_json/ --threads 8</div>
 </div>
@@ -346,7 +346,7 @@ pip install "bankstatementparser[polars]"</code></pre>
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">Cargo.toml</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">[dependencies]</span></div>
 <div class="t-line">bankstatementparser = <span class="t-val">&quot;0.0.28&quot;</span></div>
 </div>
@@ -361,7 +361,7 @@ pip install "bankstatementparser[polars]"</code></pre>
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">main.rs</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">use</span> bankstatementparser::{Parser, StatementFormat};</div>
 <div class="t-line"><span class="t-key">use</span> std::path::Path;</div>
 <div class="t-line">&nbsp;</div>
@@ -396,7 +396,7 @@ pip install "bankstatementparser[polars]"</code></pre>
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">python — main.py</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">from</span> bankstatementparser <span class="t-key">import</span> (</div>
 <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;BankStatementParser, CamtParser, Bai2Parser, ParquetStreamWriter,</div>
 <div class="t-line">)</div>
@@ -590,7 +590,7 @@ Bank Statement Parser exposes deterministic, zero-allocation interfaces across b
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">rust — crate interface</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">use</span> bankstatementparser::{Parser, Statement, Transaction};</div>
 <div class="t-line"><span class="t-key">use</span> std::path::Path;</div>
 <div class="t-line">&nbsp;</div>
@@ -668,7 +668,7 @@ Bank Statement Parser exposes deterministic, zero-allocation interfaces across b
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">python — sdk quickstart</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">from</span> bankstatementparser <span class="t-key">import</span> (</div>
 <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;BankStatementParser, CamtParser, Bai2Parser, Mt940Parser,</div>
 <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;ParquetStreamWriter, reconcile_payments_and_statements,</div>
@@ -765,7 +765,7 @@ Bank Statement Parser exposes deterministic, zero-allocation interfaces across b
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">python — error handling</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">from</span> bankstatementparser <span class="t-key">import</span> parse_statement</div>
 <div class="t-line"><span class="t-key">from</span> bankstatementparser.exceptions <span class="t-key">import</span> (</div>
 <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;BalanceMismatchError,</div>
@@ -847,7 +847,7 @@ Bank Statement Parser is architected around a deterministic, four-stage extracti
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">pipeline-trace — bankstatementparser v0.0.2</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --input statement.pdf --trace --format camt053</div>
 <div class="t-line"><span class="t-comment">[0.00ms] [ingest] Zero-copy mmap statement.pdf (142,896 bytes) • Magic: %PDF-1.7</span></div>
 <div class="t-line"><span class="t-comment">[0.18ms] [tokenizer] Spatial scan complete: 4 tables detected, 128 transaction rows clustered</span></div>
@@ -911,7 +911,7 @@ Bank Statement Parser is architected around a deterministic, four-stage extracti
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">mathematical-invariant — balance check</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">Invariant Equation:</span> Opening_Balance + Sum(Credits) - Sum(Debits) == Closing_Balance</div>
 <div class="t-line"><span class="t-comment">&#35; If Delta != 0.00, extraction fails with explicit discrepancy error and line offset</span></div>
 </div>
@@ -1017,7 +1017,7 @@ Benchmarked on Apple Silicon (M-series) and Linux x86_64 server hardware across 
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — benchmark throughput</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Run benchmark suite over 10,000 statements with 16 parallel workers</span></div>
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --benchmark --batch-dir ./dataset/ --threads 16</div>
 <div class="t-line">&nbsp;</div>
@@ -1111,7 +1111,7 @@ High-throughput statement extraction powers critical automated financial backend
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — treasury batch ingestion pipeline</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Batch-process multi-bank intraday statements with strict balance invariant check</span></div>
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --batch-dir ./treasury/incoming/ --verify-balance --output-dir ./tms/ready/</div>
 <div class="t-line">&nbsp;</div>
@@ -1170,7 +1170,7 @@ High-throughput statement extraction powers critical automated financial backend
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">python — high-throughput reconciliation stream</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">from</span> bankstatementparser <span class="t-key">import</span> parse_statement</div>
 <div class="t-line">&nbsp;</div>
 <div class="t-line"><span class="t-comment">&#35; Ingest PDF statement directly into reconciliation pipeline</span></div>
@@ -1230,7 +1230,7 @@ High-throughput statement extraction powers critical automated financial backend
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">rust — applicant dossier analysis</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-key">use</span> bankstatementparser::{Engine, Config};</div>
 <div class="t-line">&nbsp;</div>
 <div class="t-line"><span class="t-key">let</span> engine = Engine::new(Config::strict_validation());</div>
@@ -1288,7 +1288,7 @@ High-throughput statement extraction powers critical automated financial backend
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — air-gapped aml extraction</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Air-gapped forensic extraction to normalized JSON stream</span></div>
 <div class="t-line"><span class="t-prompt">$</span>bankstatementparser --offline --extract-counterparties --format jsonl ./seized_records/ &gt; aml_graph.jsonl</div>
 <div class="t-line">&nbsp;</div>
@@ -1389,7 +1389,7 @@ Financial statement data demands strict confidentiality, rigorous boundary isola
 <span class="terminal-dot dot-green"></span>
 <span class="terminal-title">bash — verify release provenance</span>
 </div>
-<div class="terminal-body">
+<div class="terminal-body" tabindex="0">
 <div class="t-line"><span class="t-comment">&#35; Verify binary release signature using Sigstore Cosign</span></div>
 <div class="t-line"><span class="t-prompt">$</span>cosign verify-blob --certificate certificate.pem --signature bankstatementparser.sig bankstatementparser</div>
 <div class="t-line">&nbsp;</div>

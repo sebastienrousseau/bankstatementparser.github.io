@@ -69,6 +69,13 @@ jobs:
       - name: Complexity baseline
         run: python3 scripts/check_complexity.py
 
+      # mise.toml's ssg pin is the latest release, release.yml installs the
+      # same version, and docs/ was built by it.
+      - name: ssg pin
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_ssg_pin.py
+
       - name: WCAG AAA contrast audit
         run: python3 audit/contrast.py
 

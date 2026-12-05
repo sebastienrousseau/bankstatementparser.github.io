@@ -42,11 +42,10 @@ jobs:
         run: make lighthouse
 
       # axe-core in a real browser over every page of docs/; fails on any
-      # violation. Installed for this step only, so the locked tooling (and
-      # its npm audit) stays as it is.
+      # violation. axe-core and puppeteer-core come from the locked tooling
+      # (lighthouse depends on both), so nothing is installed here.
       - name: Accessibility (axe-core, rendered)
         run: |
-          npm install --no-save --ignore-scripts puppeteer-core@23.11.1 axe-core@4.14.1
           ( cd docs && python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/httpd.log 2>&1 & )
           sleep 3
           CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)" \

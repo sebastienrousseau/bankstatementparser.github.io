@@ -11,6 +11,36 @@ All notable changes to this website are documented here. The format follows
 - `CONTRIBUTING.md` states the test policy the site already follows:
   every change to `scripts/` or `audit/` comes with a test in `tests/`
   that fails before it and passes after it.
+- Hosting: bankstatementparser.com is served from Cloudflare Workers
+  static assets instead of GitHub Pages (`wrangler.jsonc`,
+  `deploy-cloudflare.yml`, which replaces the Pages job in `ci.yml`).
+  `worker/index.js` sends www to the apex with a 301 and answers a
+  missing path with the 404 page and a 404 status.
+- Moved pages (`/faq/`, `/contribute/`) answer a 301 from
+  `docs/_redirects` instead of a meta-refresh page.
+- `docs/` no longer carries the Pages-only `CNAME`, `.nojekyll` and
+  `404.html`, ssg's build caches, or ssg's `_headers`, whose
+  same-origin CSP would block what each page's own CSP allows;
+  `docs/.assetsignore` keeps the ADRs, release notes and other
+  repository documents in `docs/` off the site. `public/` is no longer
+  committed.
+- ssg 0.0.77 is pinned in `mise.toml`; `scripts/check_ssg_pin.py` (in
+  CI) fails when the pin is not the latest release, `release.yml`
+  installs another version, or `docs/` was built by another version.
+- `release.yml` installs ssg from its checksummed release archive
+  instead of a cached `cargo install` (zizmor cache-poisoning), and
+  the release and DCO checkouts keep no credentials.
+- CI: axe-core runs over every page in the quality gate.
+- Dependencies: hypothesis 6.170.18 (#59), html-validate 11.23.0
+  (#60); `@lhci/cli` uses chrome-launcher 1.2.3, which drops the
+  rimraf/glob 7 chain (GHSA-c6wh-w8c3-cv3g).
+
+### Fixed
+
+- Accessibility (axe-core, 14 violations to 0): terminal boxes that
+  scroll can now be reached by keyboard, and pages with two or more
+  scrollable tables name each after the heading above it instead of
+  repeating one label.
 
 ## [0.0.37] - 2026-11-28
 

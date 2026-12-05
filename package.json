@@ -15,6 +15,9 @@
     "katex": "0.19.1",
     "@lhci/cli": {
       "chrome-launcher": "1.2.3"
+    },
+    "@sentry/bundler-plugins": {
+      "minimatch": "11.0.10"
     }
   }
 }

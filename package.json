@@ -12,6 +12,9 @@
     "markdownlint-cli2": "0.24.2"
   },
   "overrides": {
-    "katex": "0.19.1"
+    "katex": "0.19.1",
+    "@lhci/cli": {
+      "chrome-launcher": "1.2.3"
+    }
   }
 }

@@ -4,7 +4,8 @@
 
 Every sitemap entry must be a built, indexable page whose canonical is the
 entry itself; internal links must use canonical URLs; every same-site URL a
-page advertises must resolve; and pages that moved must redirect.
+page advertises must resolve; pages that moved must answer a 301 from
+_redirects; and nothing but the site is published.
 """
 
 import json
@@ -67,18 +68,36 @@ def test_internal_links_use_canonical_urls(page):
     assert not [u for u in links if u.endswith("index.html")]
 
 
+def redirect_rules() -> dict[str, tuple[str, str]]:
+    lines = (DOCS / "_redirects").read_text(encoding="utf-8").splitlines()
+    return {src: (dst, code) for src, dst, code in (line.split() for line in lines if line.strip())}
+
+
 @pytest.mark.parametrize("source", sorted(REDIRECTS))
-def test_moved_pages_redirect_to_a_built_page(source):
-    stub = target_file(source)
-    assert stub.is_file(), f"{source} has no redirect page"
-    html = stub.read_text(encoding="utf-8")
-    target = BASE + REDIRECTS[source]
-    assert REFRESH.search(html).group(1) == target
-    assert CANONICAL.search(html).group(1) == target
-    assert target_file(target).is_file()
-    assert target not in REDIRECTS
+def test_moved_pages_answer_a_301_to_a_built_page(source):
+    rules = redirect_rules()
+    bare = "/" + source.strip("/")
+    for path in (bare, bare + "/"):
+        assert rules.get(path) == (REDIRECTS[source], "301"), f"{path} has no 301"
+    assert not target_file(source).exists(), f"{source} still has a page"
+    assert target_file(REDIRECTS[source]).is_file()
+    assert REDIRECTS[source] not in REDIRECTS
 
 
-def test_root_404_page_is_served_and_noindex():
-    html = (DOCS / "404.html").read_text(encoding="utf-8")
+def test_404_page_is_built_and_noindex():
+    html = (DOCS / "404" / "index.html").read_text(encoding="utf-8")
     assert NOINDEX.search(html)
+    assert not (DOCS / "404.html").exists(), "GitHub Pages' /404.html is not served"
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["CNAME", ".nojekyll", "_headers", ".meta", ".ssg", ".ssg-cache", ".ssg-plugin-cache.json"],
+)
+def test_generator_and_pages_files_are_not_published(name):
+    assert not (DOCS / name).exists(), f"docs/{name} is not part of the site"
+
+
+def test_repository_documents_are_kept_out_of_the_upload():
+    ignored = set((DOCS / ".assetsignore").read_text(encoding="utf-8").split())
+    assert {"adr", "ARCHITECTURE.md", "packaging.md", "releases"} <= ignored

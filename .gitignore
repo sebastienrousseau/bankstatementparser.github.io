@@ -6,3 +6,7 @@ dist/
 .hypothesis/
 .lighthouseci/
 .coverage
+
+# Build output: ssg writes public/, post-build syncs it into docs/.
+/public/
+.wrangler/

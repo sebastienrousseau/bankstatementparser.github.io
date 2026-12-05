@@ -14,7 +14,7 @@ This directory documents the supply-chain controls enforced across `bankstatemen
 
 ## 2. Runtime Zero-Trust Posture
 
-* **Content Security Policy (CSP)**: Enforced via `<meta http-equiv="Content-Security-Policy">` and edge headers (`docs/_headers`, `docs/.ssg/edge/vercel-headers.json`, `docs/.ssg/edge/wrangler-headers.toml`).
+* **Content Security Policy (CSP)**: Enforced via `<meta http-equiv="Content-Security-Policy">` on every page. ssg's edge header files are not published: their CSP would block the hosts each page's CSP allows.
 * **Subresource Integrity (SRI)**: Every fingerprinted CSS and JS asset carries a `sha384-` integrity attribute verified on every build.
 * **SPDX License Compliance**: 100% of source files carry machine-readable `SPDX-FileCopyrightText` and `SPDX-License-Identifier: Apache-2.0 OR MIT` headers, enforced by [`scripts/validate_spdx_headers.py`](../scripts/validate_spdx_headers.py).
 * **CycloneDX SBOM**: Emitted at [`docs/sbom.cdx.json`](../docs/sbom.cdx.json) on every build.

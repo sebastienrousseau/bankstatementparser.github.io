@@ -1,0 +1,32 @@
+// SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+// Serves the site committed in docs/ from Cloudflare (Workers static
+// assets); docs/.assetsignore keeps the repository documents there out.
+// The top level deploys a preview to workers.dev only; the production
+// environment takes over bankstatementparser.com and redirects www to it
+// (worker/index.js).
+{
+  "name": "bankstatementparser-preview",
+  "compatibility_date": "2026-11-30",
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./docs",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  "env": {
+    "production": {
+      "name": "bankstatementparser",
+      "workers_dev": false,
+      "routes": [
+        { "pattern": "bankstatementparser.com/*", "zone_name": "bankstatementparser.com" },
+        { "pattern": "www.bankstatementparser.com/*", "zone_name": "bankstatementparser.com" }
+      ]
+    }
+  }
+}

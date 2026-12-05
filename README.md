@@ -60,8 +60,8 @@
 Ensure `ssg` (Static Site Generator) and Python are installed:
 
 ```bash
-# Install the Rust static site generator
-cargo install ssg
+# Install the ssg pinned in mise.toml
+mise install
 
 # Clone the documentation repository
 git clone https://github.com/sebastienrousseau/bankstatementparser.github.io.git
@@ -186,7 +186,20 @@ Site configuration is governed by `config/ssg.json` and `ssg.toml`:
 }
 ```
 
-Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. Compiled web assets are mirrored to `docs/` for GitHub Pages distribution.
+Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. Compiled web assets are mirrored to `docs/`, which Cloudflare Workers serves.
+
+### Deployment
+
+`docs/` is served from Cloudflare Workers static assets (`wrangler.jsonc`,
+`.github/workflows/deploy-cloudflare.yml`): a pull request dry-runs the
+deploy, a push to a `feat/**` branch deploys a preview to workers.dev, and a
+push to `main` deploys bankstatementparser.com. `worker/index.js` sends
+`www.bankstatementparser.com` to the apex with a 301 and answers a missing
+path with the 404 page and a 404 status. Moved pages in
+`config/redirects.json` become 301s in `docs/_redirects`, and
+`docs/.assetsignore` keeps the repository documents in `docs/` (ADRs,
+release notes) off the site. `npx wrangler dev` serves `docs/` as
+production does.
 
 ---
 

@@ -1,6 +1,0 @@
-# RFC 9116 Coordinated Vulnerability Disclosure Metadata
-Contact: https://github.com/sebastienrousseau/bankstatementparser.github.io/security/advisories/new
-Expires: 2027-12-31T00:00:00.000Z
-Preferred-Languages: en, fr
-Canonical: https://bankstatementparser.com/.well-known/security.txt
-Policy: https://github.com/sebastienrousseau/bankstatementparser.github.io/security/policy

@@ -10,7 +10,6 @@ REQUIRED_FILES = [
     "manifest.json",
     "rss.xml",
     "search-index.json",
-    "CNAME",
     "llms.txt",
     "llms-full.txt",
     "sw.js",

@@ -28,7 +28,7 @@ _posts/ + _layouts/ + ssg.toml
     CI accessibility & lint gates
               |
               v
-     GitHub Pages deployment
+   Cloudflare Workers deployment
 ```
 
 ## Theme and design system

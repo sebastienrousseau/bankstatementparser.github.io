@@ -43,34 +43,11 @@ CANONICAL_RE = re.compile(r'<link rel="canonical" href="([^"]+)"')
 NOT_INDEXABLE_RE = re.compile(
     r'<meta name="robots" content="[^"]*noindex|<meta http-equiv="refresh"'
 )
-CSP_META_RE = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>')
-OG_IMAGE_RE = re.compile(r'<meta property="og:image" content="([^"]+)"')
-REDIRECT_PAGE = """<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page moved | Bank Statement Parser</title>
-<meta name="description" content="This page has moved to {target}">
-{csp}
-<meta property="og:type" content="website">
-<meta property="og:title" content="Page moved | Bank Statement Parser">
-<meta property="og:image" content="{image}">
-<meta property="og:url" content="{target}">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{target}">
-<meta http-equiv="refresh" content="0; url={target}">
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to main content</a>
-<nav aria-label="Primary Navigation"><a href="/">Bank Statement Parser home</a></nav>
-<main id="main">
-<h1>This page has moved</h1>
-<p>Continue to <a href="{target}">{target}</a>.</p>
-</main>
-</body>
-</html>
-"""
+# Files the generator leaves in its output that are not part of the site:
+# build caches, an empty CNAME (a GitHub Pages file), and ssg's _headers,
+# whose same-origin CSP would also apply on Cloudflare and block what each
+# page's own CSP allows (jsDelivr, Formspree, cloudcdn.pro).
+UNSERVED = ("CNAME", ".meta", ".ssg", ".ssg-cache", ".ssg-plugin-cache.json", "_headers")
 
 UNWRAP_TAGS = ("<div", "<section", "<details", "<table")
 AMP_RE = re.compile(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]+|#\d+|#[xX][0-9a-fA-F]+);)")
@@ -258,17 +235,13 @@ def build_llms_full(posts_dir: str, base_url: str) -> str:
 
 
 def write_static_meta(output_dir: str, base_url: str) -> None:
-    """Write RFC 9116 security.txt, CNAME, robots.txt, llms.txt, and favicon."""
+    """Write RFC 9116 security.txt, robots.txt, llms.txt, and favicon."""
     with open(os.path.join(".well-known", "security.txt"), encoding="utf-8") as handle:
         security_txt = handle.read()
     os.makedirs(os.path.join(output_dir, ".well-known"), exist_ok=True)
     for rel in (os.path.join(".well-known", "security.txt"), "security.txt"):
         with open(os.path.join(output_dir, rel), "w", encoding="utf-8") as handle:
             handle.write(security_txt)
-
-    with open(os.path.join(output_dir, "CNAME"), "w", encoding="utf-8") as handle:
-        handle.write("bankstatementparser.com\n")
-    Path(output_dir, ".nojekyll").write_text("", encoding="utf-8")
 
     if os.path.exists("robots.txt"):
         shutil.copy2("robots.txt", os.path.join(output_dir, "robots.txt"))
@@ -393,38 +366,38 @@ def update_manifests(output_dir: str) -> None:
             json.dump(m_data, handle, indent=2)
 
 
-def write_redirects(output_dir: str, base_url: str) -> int:
-    """Write a meta-refresh page at each moved URL listed in REDIRECTS_FILE.
+def write_redirects(output_dir: str) -> int:
+    """Write _redirects: a 301 from each moved URL in REDIRECTS_FILE.
 
-    GitHub Pages cannot send HTTP redirects; Google treats an immediate meta
-    refresh as a permanent redirect and the canonical names the new URL.
+    Cloudflare Workers static assets serves these before any file, with
+    and without the trailing slash.
     """
     with open(REDIRECTS_FILE, encoding="utf-8") as handle:
         redirects = json.load(handle)
-    # Reuse the home page's CSP and share image so every page stays uniform.
-    home = Path(output_dir, "index.html").read_text(encoding="utf-8")
-    shared = {
-        "csp": CSP_META_RE.search(home).group(0),
-        "image": OG_IMAGE_RE.search(home).group(1),
-    }
+    lines = []
     for source, target in redirects.items():
-        page_dir = os.path.join(output_dir, source.strip("/"))
-        if os.path.exists(os.path.join(page_dir, "index.html")):
+        if os.path.exists(os.path.join(output_dir, source.strip("/"), "index.html")):
             raise SystemExit(f"redirect source {source} is a built page")
-        os.makedirs(page_dir, exist_ok=True)
-        Path(page_dir, "index.html").write_text(
-            REDIRECT_PAGE.format(target=f"{base_url}{target}", **shared),
-            encoding="utf-8",
-        )
+        lines.append(f"/{source.strip('/')} {target} 301")
+        lines.append(f"/{source.strip('/')}/ {target} 301")
+    Path(output_dir, "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return len(redirects)
 
 
-def write_root_404(output_dir: str) -> None:
-    """Publish the 404 page at /404.html, the path GitHub Pages serves."""
-    shutil.copy2(
-        os.path.join(output_dir, "404", "index.html"),
-        os.path.join(output_dir, "404.html"),
-    )
+def remove_unserved(output_dir: str) -> None:
+    """Delete UNSERVED from output_dir, and keep KEEP_DOCS out of the upload.
+
+    KEEP_DOCS are repository documents that live in docs/ beside the site;
+    .assetsignore stops wrangler from publishing them.
+    """
+    for name in UNSERVED:
+        path = Path(output_dir, name)
+        if path.is_dir():
+            shutil.rmtree(path)
+        else:
+            path.unlink(missing_ok=True)
+    ignored = sorted(k for k in KEEP_DOCS if k != ".git")
+    Path(output_dir, ".assetsignore").write_text("\n".join(ignored) + "\n", encoding="utf-8")
 
 
 def sync_to_docs(output_dir: str, docs_dir: str) -> None:
@@ -453,8 +426,8 @@ def sync_to_docs(output_dir: str, docs_dir: str) -> None:
 def post_build(output_dir: str = "public", docs_dir: str = "docs") -> None:
     """Run all post-build optimizations on output_dir and sync once to docs_dir."""
     write_static_meta(output_dir, BASE_URL)
-    write_redirects(output_dir, BASE_URL)
-    write_root_404(output_dir)
+    write_redirects(output_dir)
+    remove_unserved(output_dir)
     process_html_files(output_dir, BASE_URL)
     url_count = write_sitemap(output_dir, BASE_URL)
     update_manifests(output_dir)

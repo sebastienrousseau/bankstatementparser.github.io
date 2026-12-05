@@ -152,7 +152,7 @@ jobs:
       actions: read # read the workflow run
       id-token: write # sign the provenance
       contents: write # required by the generator's upload path
-    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0 # zizmor: ignore[unpinned-uses] the generator verifies its own tag ref (see above)
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
     with:
       base64-subjects: ${{ needs.release.outputs.hashes }}
       provenance-name: bankstatementparser-site-v${{ needs.release.outputs.version }}.intoto.jsonl

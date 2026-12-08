@@ -35,8 +35,9 @@ All notable changes to this website are documented here. The format follows
   instead of a cached `cargo install` (zizmor cache-poisoning), and
   the release and DCO checkouts keep no credentials.
 - CI: axe-core runs over every page in the quality gate.
-- Dependencies: hypothesis 6.170.18 (#59), html-validate 11.23.0
-  (#60); `@lhci/cli` uses chrome-launcher 1.2.3, which drops the
+- Dependencies: hypothesis 6.170.18 (#59), then 6.170.28 (#64),
+  html-validate 11.23.0 (#60), then 11.25.0 (#65), actions/setup-node
+  7.2.0 (#63); `@lhci/cli` uses chrome-launcher 1.2.3, which drops the
   rimraf/glob 7 chain (GHSA-c6wh-w8c3-cv3g).
 
 ### Fixed

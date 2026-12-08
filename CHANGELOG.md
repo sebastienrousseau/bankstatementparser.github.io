@@ -8,6 +8,10 @@ All notable changes to this website are documented here. The format follows
 
 ### Changed
 
+- Release tags signed on the CachyOS workstation verify: `KEYS.asc`,
+  `KEYS.md` and `.github/allowed_signers` list its key
+  (`SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`), and every
+  key names the GitHub noreply address instead of a personal one.
 - `CONTRIBUTING.md` states the test policy the site already follows:
   every change to `scripts/` or `audit/` comes with a test in `tests/`
   that fails before it and passes after it.

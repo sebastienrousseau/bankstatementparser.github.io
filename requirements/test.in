@@ -1,6 +1,6 @@
 # Tests, lint and format for the build scripts (scripts/, tests/, audit/).
 pytest==9.2.0
 pytest-cov==7.1.0
-hypothesis==6.170.18
+hypothesis==6.170.28
 radon==6.0.1
 ruff==0.17.6

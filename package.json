@@ -7,9 +7,9 @@
     "node": "^22.22.0 || >=24.8.0"
   },
   "devDependencies": {
-    "@lhci/cli": "0.17.0",
-    "html-validate": "11.28.0",
-    "markdownlint-cli2": "0.24.2"
+    "@lhci/cli": "0.18.0",
+    "html-validate": "11.29.0",
+    "markdownlint-cli2": "0.25.0"
   },
   "overrides": {
     "katex": "0.19.1",

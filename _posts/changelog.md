@@ -116,7 +116,7 @@ All notable changes to **Bank Statement Parser** are documented in this file fol
 ### Changed
 
 - Upgraded Static Site Generator (SSG) compilation and audit pipeline to the latest local version.
-- Linked copyright notice directly to author Sebastien Rousseau at <https://sebastienrousseau.com/> across all layouts.
+- Linked copyright notice directly to author Sebastien Rousseau at [sebastienrousseau.com](https://sebastienrousseau.com/) across all layouts.
 
 ## [0.0.2] - 2026-09-27
 

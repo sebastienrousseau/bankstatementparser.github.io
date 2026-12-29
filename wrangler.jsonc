@@ -6,7 +6,7 @@
 // environment takes over bankstatementparser.com and redirects www to it
 // (worker/index.js).
 {
-  "name": "bankstatementparser-preview",
+  "name": "bankstatementparser-site-preview",
   "compatibility_date": "2026-11-30",
   "main": "worker/index.js",
   "assets": {
@@ -21,7 +21,7 @@
   "preview_urls": false,
   "env": {
     "production": {
-      "name": "bankstatementparser",
+      "name": "bankstatementparser-site",
       "workers_dev": false,
       "routes": [
         { "pattern": "bankstatementparser.com/*", "zone_name": "bankstatementparser.com" },

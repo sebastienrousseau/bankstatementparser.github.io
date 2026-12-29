@@ -8,6 +8,9 @@ All notable changes to this website are documented here. The format follows
 
 ### Changed
 
+- The Cloudflare Workers say what they are: `bankstatementparser` is now `bankstatementparser-site` and
+  `bankstatementparser-preview` is now `bankstatementparser-site-preview`. The route and the site are
+  unchanged.
 - Release tags signed on the CachyOS workstation verify: `KEYS.asc`,
   `KEYS.md` and `.github/allowed_signers` list its key
   (`SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`), and every
